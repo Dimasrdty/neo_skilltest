@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cashflow Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo" id="logo-text">My Financial Report</div>
+        <div class="nav-links">
+            <button class="nav-btn active" onclick="switchPage('dashboard', this)">Dashboard</button>
+            <button class="nav-btn" onclick="switchPage('cashflow', this)">Cashflow</button>
+        </div>
+        <button class="btn-logout" onclick="window.location.href='login.html'">Logout</button>
+    </nav>
+
+    <div class="container">
+        
+        <div id="dashboard" class="page-content active">
+            <h2>Ringkasan Keuangan</h2>
+            <div class="summary-cards">
+                <div class="card">
+                    <p>Total Saldo Aktif</p>
+                    <h3 id="dash-saldo">Rp 0</h3>
+                </div>
+                <div class="card masuk">
+                    <p>Pemasukkan Bulan Ini</p>
+                    <h3 id="dash-masuk">Rp 0</h3>
+                </div>
+                <div class="card keluar">
+                    <p>Pengeluaran Bulan Ini</p>
+                    <h3 id="dash-keluar">Rp 0</h3>
+                </div>
+            </div>
+
+            <div class="info-banner" id="saving-alert">
+                <h4>Mulai Manage Keuanganmu!</h4>
+                <p class="banner-desc">Mulai kelola keuangan Anda dengan lebih rapih dan terencana hari ini</p>
+            </div>
+        </div>
+
+        <div id="cashflow" class="page-content">
+            <div class="flex-container">
+                <div class="form-box">
+                    <h3>Tambah Transaksi Cashflow</h3>
+                    <br>
+                    <div class="form-group">
+                        <label>Deskripsi</label>
+                        <input type="text" id="cf-deskripsi" placeholder="mis: Gaji, Makan Siang">
+                    </div>
+                    <div class="form-group">
+                        <label>Jumlah (Rp)</label>
+                        <input type="number" id="cf-jumlah" placeholder="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Jenis</label>
+                        <select id="cf-jenis">
+                            <option value="Pemasukkan">Pemasukkan</option>
+                            <option value="Pengeluaran">Pengeluaran</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Kategori</label>
+                        <input type="text" id="cf-kategori" placeholder="mis: Makanan, Gaji">
+                    </div>
+                    <button class="btn-primary" onclick="tambahTransaksi()">Simpan Transaksi</button>
+                </div>
+
+                <div class="data-box">
+                    <h3>Riwayat Transaksi</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Deskripsi</th>
+                                <th>Jumlah</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-transaksi">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
